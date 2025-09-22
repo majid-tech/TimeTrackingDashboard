@@ -1,0 +1,250 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rubik', sans-serif;
+}
+
+body {
+  background-color: #0f1424;
+  color: white;
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.profile-card {
+  grid-row: span 2;
+  background-color: #5746ea;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.user-info img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.report {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.user-info h1 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.nav {
+  list-style: none;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav li {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  padding: 5px 0;
+}
+
+.nav li.active,
+.nav li:hover {
+  opacity: 1;
+}
+
+.cards {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px;
+}
+
+.card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  padding-top: 25px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 40px;
+  width: 100%;
+  background-size: cover;
+}
+
+.card-content {
+  padding: 20px;
+  position: relative;
+  background-color: #1c1f4a;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.card:hover .card-content {
+  background-color: #2a2e5a;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card .hours {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.card .last-week {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* Specific card colors */
+.work::before { 
+    background-image: url(images/icon-work.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #ff8a5b; 
+}
+
+.play::before { 
+    background-color: #56c2e6;
+    background-image: url(images/icon-play.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.study::before { 
+    background-color: #ff5c7c;
+    background-image: url(images/icon-study.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.exercise::before { 
+    background-color: #4acf81; 
+    background-image: url(images/icon-exercise.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.social::before {
+    background-color: #7536d3; 
+    background-image: url(images/icon-social.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.self-care::before { 
+    background-color: #f1c75b; 
+    background-image: url(images/icon-self-care.svg);
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 15px;
+    padding: 20px;
+  }
+  
+  .profile-card {
+    grid-row: span 1;
+    grid-column: span 2;
+  }
+  
+  .cards {
+    grid-column: span 2;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  
+  .container {
+    grid-template-columns: 1fr;
+    grid-gap: 15px;
+  }
+  
+  .profile-card {
+    grid-column: span 1;
+  }
+  
+  .cards {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+  
+  .user-info h1 {
+    font-size: 20px;
+  }
+  
+  .card .hours {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  
+  .profile-card {
+    padding: 15px;
+  }
+  
+  .card-content {
+    padding: 15px;
+  }
+}
